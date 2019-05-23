@@ -1,4 +1,4 @@
-This page describes how to update the Angular docs ([webdev.dartlang.org/angular](https://webdev.dartlang.org/angular)).
+This page describes how to update the Angular docs ([angulardart.dev](https://angulardart.dev)).
 
 ## New release of the Dart SDK
 
@@ -10,17 +10,17 @@ This page describes how to update the Angular docs ([webdev.dartlang.org/angular
 
 Perform the following steps:
 
- 1. [Re-run installation scripts](https://github.com/dart-lang/site-webdev#3-run-installation-scripts).
+ 1. [Re-run installation scripts](https://github.com/dart-lang/site-angulardart#3-run-installation-scripts).
 
     It isn't always necessary, but now and again, it picks up the most recent version of Node and/or other packages.
 
- 2. Review and update [src/_data/pubspec.yaml](https://github.com/dart-lang/site-webdev/blob/master/src/_data/pubspec.yaml).
+ 2. Review and update [src/_data/pubspec.yaml](https://github.com/dart-lang/site-angulardart/blob/master/src/_data/pubspec.yaml).
 
     The `pubspec.lock` generated from this pubspec is used to determine the versions of packages to use for generating API docs. Generally `pubspec.yaml` doesn't require updates for patch releases.
 
  3. Run `npx gulp ng-pkg-pub-upgrade`
 
-    This task updates [src/_data/pkg-vers.json](https://github.com/dart-lang/site-webdev/blob/master/src/_data/pkg-vers.json) and warns if anything changed, and/or more recent versions of packages are available (which is usually an indication that `_data/pubspec.yaml` requires further updates).
+    This task updates [src/_data/pkg-vers.json](https://github.com/dart-lang/site-angulardart/blob/master/src/_data/pkg-vers.json) and warns if anything changed, and/or more recent versions of packages are available (which is usually an indication that `_data/pubspec.yaml` requires further updates).
 If any files change, you see a message like `...The following tasks did not complete: ng-pkg-pub-upgrade... Did you forget to signal async completion?` You can safely ignore this message.
 
  4. Run `npx gulp pub-upgrade-and-check`.
@@ -32,17 +32,17 @@ If any files change, you see a message like `...The following tasks did not comp
 
     Again, you might see a message about forgetting to signal async completion. Ignore it.
 
- 5. (Optional) [Pull submodule upstream changes](https://github.com/dart-lang/site-webdev/wiki/Git-submodule-notes#pull-upstream-changes) if you'd like to have the latest.
+ 5. (Optional) [Pull submodule upstream changes](https://github.com/dart-lang/site-angulardart/wiki/Git-submodule-notes#pull-upstream-changes) if you'd like to have the latest.
 
  6. (Optional) If `site-angular` has changed, run the following command to refresh the
-    [Engineering Notes](https://webdev.dartlang.org/angular/note): `npx gulp note-refresh`
+    [Engineering Notes](https://angulardart.dev/angular/note): `npx gulp note-refresh`
 
 7. Edit the following files:
-   * [src/changelog.md](https://github.com/dart-lang/site-webdev/blob/master/src/changelog.md):
-     The source code for the [Changelog](https://webdev.dartlang.org/changelog) page.
+   * [src/changelog.md](https://github.com/dart-lang/site-angulardart/blob/master/src/changelog.md):
+     The source code for the [Changelog](https://angulardart.dev/changelog) page.
      Summarize the changes that we made to the docs and examples for this release; add links to relevant
      (or representative) PRs and other resources.
-   * Files under [examples](https://github.com/dart-lang/site-webdev/blob/master/examples):
+   * Files under [examples](https://github.com/dart-lang/site-angulardart/blob/master/examples):
      * If the dev version has been updated, edit the dev branch.
      * If the stable version requires code updates, edit the master.
      * To refresh code excerpts in the Markdown files, run:
@@ -64,7 +64,7 @@ If any files change, you see a message like `...The following tasks did not comp
 Tips:
 
 * If the build fails on Travis but not locally:
-  * Clear the Travis caches: Go to https://travis-ci.org/dart-lang/site-webdev/caches and click **Delete all repository caches**.
+  * Clear the Travis caches: Go to https://travis-ci.org/dart-lang/site-angulardart/caches and click **Delete all repository caches**.
   * Rebuild. Go to the **Pull Requests** tab (or whatever), click into the build that failed, and restart the build.
   * If the build still fails, you might have found a difference between the Mac & Linux builds. For example, the Linux file system is case sensitive, while macOS doesn't care about case.
 
