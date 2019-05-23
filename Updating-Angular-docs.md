@@ -37,11 +37,7 @@ If any files change, you see a message like `...The following tasks did not comp
  6. (Optional) If `site-angular` has changed, run the following command to refresh the
     [Engineering Notes](https://angulardart.dev/angular/note): `npx gulp note-refresh`
 
-7. Edit the following files:
-   * [src/changelog.md](https://github.com/dart-lang/site-angulardart/blob/master/src/changelog.md):
-     The source code for the [Changelog](https://angulardart.dev/changelog) page.
-     Summarize the changes that we made to the docs and examples for this release; add links to relevant
-     (or representative) PRs and other resources.
+7. Edit the following files, as necessary:
    * Files under [examples](https://github.com/dart-lang/site-angulardart/blob/master/examples):
      * If the dev version has been updated, edit the dev branch.
      * If the stable version requires code updates, edit the master.
